@@ -1071,8 +1071,8 @@
     <!-- Game Control Bar (Game Mode Selector & Volume Filters) -->
     <div class="control-panel">
       <div class="mode-selector">
-        <button class="mode-btn active" id="modeScholarBtn" title="Play from all 42,000+ Standard Works verses">Scholar Mode</button>
-        <button class="mode-btn" id="modeMasteryBtn" title="Focus on 100 core Scripture Mastery and foundational verses">⭐ Scripture Mastery</button>
+        <button class="mode-btn active" id="modeScholarBtn" title="Meaningful scriptures cited by General Authorities (from scriptures.byu.edu)">📖 Citation Index</button>
+        <button class="mode-btn" id="modeMasteryBtn" title="Focus on core Scripture Mastery and foundational verses">⭐ Scripture Mastery</button>
       </div>
       <div class="volume-filters" id="volFilters">
         <label><input type="checkbox" value="ot" checked> Old Testament</label>
@@ -1573,6 +1573,8 @@ let state = {
   best: parseInt(localStorage.getItem('scriptureSleuthPersonalBest') || localStorage.getItem('scriptureSleuthBest') || '0'),
   currentRef: null,
   currentUrl: null,
+  currentByuUrl: null,
+  currentCitations: 0,
   submitted: false,
   loading: false,
   streak: 0,
@@ -1905,70 +1907,367 @@ function stopSpeedTimer() {
 }
 
 // =====================================================================
-// API FETCH & PREFETCH QUEUE (With automatic timeout & offline fallback)
+// BYU SCRIPTURE CITATION INDEX INTEGRATION & PREFETCH QUEUE
+// Only selects verses cited by General Authorities on scriptures.byu.edu!
 // =====================================================================
-function pickRandomRef() {
-  if (gameMode === 'mastery') {
-    const eligible = MASTERY_VERSES.filter(v => activeVols.includes(v.vol));
-    const pool = eligible.length > 0 ? eligible : MASTERY_VERSES;
-    const item = pool[Math.floor(Math.random() * pool.length)];
-    return { bookName: item.bookName, chapter: item.chapter, verse: item.verse, fallbackText: item.text };
-  }
+const BYU_BOOK_META = {
+  // Old Testament (byuId: 101..139)
+  'Genesis':        { id: 101, cite: 3065, slug: 'ot/gen' },
+  'Exodus':         { id: 102, cite: 1865, slug: 'ot/ex' },
+  'Leviticus':      { id: 103, cite: 217,  slug: 'ot/lev' },
+  'Numbers':        { id: 104, cite: 441,  slug: 'ot/num' },
+  'Deuteronomy':    { id: 105, cite: 785,  slug: 'ot/deut' },
+  'Joshua':         { id: 106, cite: 285,  slug: 'ot/josh' },
+  'Judges':         { id: 107, cite: 86,   slug: 'ot/judg' },
+  'Ruth':           { id: 108, cite: 29,   slug: 'ot/ruth' },
+  '1 Samuel':       { id: 109, cite: 505,  slug: 'ot/1-sam' },
+  '2 Samuel':       { id: 110, cite: 166,  slug: 'ot/2-sam' },
+  '1 Kings':        { id: 111, cite: 436,  slug: 'ot/1-kgs' },
+  '2 Kings':        { id: 112, cite: 275,  slug: 'ot/2-kgs' },
+  '1 Chronicles':   { id: 113, cite: 92,   slug: 'ot/1-chr' },
+  '2 Chronicles':   { id: 114, cite: 128,  slug: 'ot/2-chr' },
+  'Ezra':           { id: 115, cite: 37,   slug: 'ot/ezra' },
+  'Nehemiah':       { id: 116, cite: 70,   slug: 'ot/neh' },
+  'Esther':         { id: 117, cite: 46,   slug: 'ot/esth' },
+  'Job':            { id: 118, cite: 691,  slug: 'ot/job' },
+  'Psalms':         { id: 119, cite: 2139, slug: 'ot/ps' },
+  'Proverbs':       { id: 120, cite: 732,  slug: 'ot/prov' },
+  'Ecclesiastes':   { id: 121, cite: 208,  slug: 'ot/eccl' },
+  "Solomon's Song": { id: 122, cite: 13,   slug: 'ot/song' },
+  'Isaiah':         { id: 123, cite: 4463, slug: 'ot/isa' },
+  'Jeremiah':       { id: 124, cite: 918,  slug: 'ot/jer' },
+  'Lamentations':   { id: 125, cite: 21,   slug: 'ot/lam' },
+  'Ezekiel':        { id: 126, cite: 499,  slug: 'ot/ezek' },
+  'Daniel':         { id: 127, cite: 1341, slug: 'ot/dan' },
+  'Hosea':          { id: 128, cite: 76,   slug: 'ot/hosea' },
+  'Joel':           { id: 129, cite: 165,  slug: 'ot/joel' },
+  'Amos':           { id: 130, cite: 214,  slug: 'ot/amos' },
+  'Obadiah':        { id: 131, cite: 148,  slug: 'ot/obad' },
+  'Jonah':          { id: 132, cite: 65,   slug: 'ot/jonah' },
+  'Micah':          { id: 133, cite: 222,  slug: 'ot/micah' },
+  'Nahum':          { id: 134, cite: 9,    slug: 'ot/nahum' },
+  'Habakkuk':       { id: 135, cite: 21,   slug: 'ot/hab' },
+  'Zephaniah':      { id: 136, cite: 26,   slug: 'ot/zeph' },
+  'Haggai':         { id: 137, cite: 18,   slug: 'ot/hag' },
+  'Zechariah':      { id: 138, cite: 210,  slug: 'ot/zech' },
+  'Malachi':        { id: 139, cite: 613,  slug: 'ot/mal' },
+  // New Testament (byuId: 140..166)
+  'Matthew':        { id: 140, cite: 10615, slug: 'nt/matt' },
+  'Mark':           { id: 141, cite: 1635,  slug: 'nt/mark' },
+  'Luke':           { id: 142, cite: 4570,  slug: 'nt/luke' },
+  'John':           { id: 143, cite: 7593,  slug: 'nt/john' },
+  'Acts':           { id: 144, cite: 2938,  slug: 'nt/acts' },
+  'Romans':         { id: 145, cite: 1612,  slug: 'nt/rom' },
+  '1 Corinthians':  { id: 146, cite: 2721,  slug: 'nt/1-cor' },
+  '2 Corinthians':  { id: 147, cite: 738,   slug: 'nt/2-cor' },
+  'Galatians':      { id: 148, cite: 764,   slug: 'nt/gal' },
+  'Ephesians':      { id: 149, cite: 1548,  slug: 'nt/eph' },
+  'Philippians':    { id: 150, cite: 407,   slug: 'nt/philip' },
+  'Colossians':     { id: 151, cite: 267,   slug: 'nt/col' },
+  '1 Thessalonians':{ id: 152, cite: 226,   slug: 'nt/1-thes' },
+  '2 Thessalonians':{ id: 153, cite: 145,   slug: 'nt/2-thes' },
+  '1 Timothy':      { id: 154, cite: 483,   slug: 'nt/1-tim' },
+  '2 Timothy':      { id: 155, cite: 704,   slug: 'nt/2-tim' },
+  'Titus':          { id: 156, cite: 106,   slug: 'nt/titus' },
+  'Philemon':       { id: 157, cite: 8,     slug: 'nt/philem' },
+  'Hebrews':        { id: 158, cite: 2055,  slug: 'nt/heb' },
+  'James':          { id: 159, cite: 1000,  slug: 'nt/james' },
+  '1 Peter':        { id: 160, cite: 979,   slug: 'nt/1-pet' },
+  '2 Peter':        { id: 161, cite: 669,   slug: 'nt/2-pet' },
+  '1 John':         { id: 162, cite: 682,   slug: 'nt/1-jn' },
+  '2 John':         { id: 163, cite: 30,    slug: 'nt/2-jn' },
+  '3 John':         { id: 164, cite: 24,    slug: 'nt/3-jn' },
+  'Jude':           { id: 165, cite: 142,   slug: 'nt/jude' },
+  'Revelation':     { id: 166, cite: 3113,  slug: 'nt/rev' },
+  // Book of Mormon (byuId: 205..219)
+  '1 Nephi':        { id: 205, cite: 2189,  slug: 'bofm/1-ne' },
+  '2 Nephi':        { id: 206, cite: 3753,  slug: 'bofm/2-ne' },
+  'Jacob':          { id: 207, cite: 684,   slug: 'bofm/jacob' },
+  'Enos':           { id: 208, cite: 196,   slug: 'bofm/enos' },
+  'Jarom':          { id: 209, cite: 26,    slug: 'bofm/jarom' },
+  'Omni':           { id: 210, cite: 81,    slug: 'bofm/omni' },
+  'Words of Mormon':{ id: 211, cite: 27,    slug: 'bofm/w-of-m' },
+  'Mosiah':         { id: 212, cite: 2831,  slug: 'bofm/mosiah' },
+  'Alma':           { id: 213, cite: 5332,  slug: 'bofm/alma' },
+  'Helaman':        { id: 214, cite: 827,   slug: 'bofm/hel' },
+  '3 Nephi':        { id: 215, cite: 3440,  slug: 'bofm/3-ne' },
+  '4 Nephi':        { id: 216, cite: 254,   slug: 'bofm/4-ne' },
+  'Mormon':         { id: 217, cite: 588,   slug: 'bofm/morm' },
+  'Ether':          { id: 218, cite: 965,   slug: 'bofm/ether' },
+  'Moroni':         { id: 219, cite: 1708,  slug: 'bofm/moro' },
+  // Doctrine and Covenants
+  'Doctrine and Covenants': { id: 302, cite: 29603, slug: 'dc-testament/dc' },
+  // Pearl of Great Price
+  'Moses':                { id: 401, cite: 3326, slug: 'pgp/moses' },
+  'Abraham':              { id: 402, cite: 887,  slug: 'pgp/abr' },
+  'Joseph Smith--Matthew':{ id: 404, cite: 135,  slug: 'pgp/js-m' },
+  'Joseph Smith--History':{ id: 405, cite: 1499, slug: 'pgp/js-h' },
+  'Articles of Faith':    { id: 406, cite: 988,  slug: 'pgp/a-of-f' },
+};
 
-  if (totalStandardWorksVerses === 0) rebuildWeights();
-  const rand = Math.floor(Math.random() * totalStandardWorksVerses);
-  const targetBookData = SCRIPTURE_WEIGHTS.find(w => rand >= w.start && rand < w.end) || SCRIPTURE_WEIGHTS[0];
-  const bookName = targetBookData.book;
-  const data = SCRIPTURE_DB[bookName];
-  
-  let verseOffset = rand - targetBookData.start;
-  let chapterIdx = 0;
-  while (verseOffset >= data.verses[chapterIdx] && chapterIdx < data.verses.length - 1) {
-    verseOffset -= data.verses[chapterIdx];
-    chapterIdx++;
-  }
-  
-  return { bookName, chapter: chapterIdx + 1, verse: verseOffset + 1 };
+function buildGospelLibraryUrl(bookName, chapter, verse) {
+  const meta = BYU_BOOK_META[bookName];
+  if (!meta) return 'https://www.churchofjesuschrist.org/study/scriptures?lang=eng';
+  return `https://www.churchofjesuschrist.org/study/scriptures/${meta.slug}/${chapter}?lang=eng&id=p${verse}#p${verse}`;
 }
 
-async function fetchVerseWithTimeout(ref) {
-  // If we already have local text (e.g. from Mastery DB), use it directly
-  if (ref.fallbackText) {
-    return { text: ref.fallbackText, url: null };
-  }
+function buildByuUrl(bookName, chapter, verse) {
+  const meta = BYU_BOOK_META[bookName];
+  if (!meta) return 'https://scriptures.byu.edu/';
+  const hexBook = meta.id.toString(16).padStart(3, '0');
+  const hexChap = parseInt(chapter, 10).toString(16).padStart(2, '0');
+  const code = `${hexBook}${hexChap}${verse}`;
+  return `https://scriptures.byu.edu/#${code}::c${code}`;
+}
 
-  const q = encodeURIComponent(`${ref.bookName} ${ref.chapter}:${ref.verse}`);
-  const url = `https://www.churchofjesuschrist.org/search/proxy/vertex-scripture-search?query=${q}&collectionName=*&bookTitle=*&start=1&pageSize=1`;
-  
+function pickWeighted(items, weightFn) {
+  if (!items || items.length === 0) return null;
+  let total = 0;
+  const weights = items.map(item => {
+    const w = Math.max(0.01, Number(weightFn(item)) || 0);
+    total += w;
+    return w;
+  });
+  let r = Math.random() * total;
+  for (let i = 0; i < items.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return items[i];
+  }
+  return items[items.length - 1];
+}
+
+const byuBookChaptersCache = {};
+const byuChapterCitationsCache = {};
+const byuChapterTextsCache = {};
+const byuDomParser = new DOMParser();
+
+async function fetchByuText(url, timeoutMs = 4500) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2400); // 2.4s fast timeout
     const res = await fetch(url, { signal: controller.signal });
     clearTimeout(timeoutId);
-    
-    if (res.ok) {
-      const data = await res.json();
-      if (data.results && data.results.length > 0) {
-        const field = data.results[0].document.structData.fields;
-        const text = field.verse_text?.stringValue || field.body?.stringValue || null;
-        const deepLink = field.deep_link?.stringValue || null;
-        if (text) return { text, url: deepLink };
+    if (!res.ok) return null;
+    return await res.text();
+  } catch (e) {
+    clearTimeout(timeoutId);
+    return null;
+  }
+}
+
+function parseByuCitedChapters(html) {
+  const doc = byuDomParser.parseFromString(html, 'text/html');
+  const chapters = [];
+  doc.querySelectorAll('.chaptersblock li a').forEach(a => {
+    const chapText = a.querySelector('.chap')?.textContent?.trim();
+    const countText = a.querySelector('.citationcount')?.textContent?.replace(/[^\d]/g, '');
+    const chapter = parseInt(chapText, 10);
+    const citations = parseInt(countText, 10) || 1;
+    if (!isNaN(chapter) && chapter > 0) {
+      chapters.push({ chapter, citations });
+    }
+  });
+  return chapters;
+}
+
+function parseByuCitedVerses(html, maxVerseInChapter) {
+  const doc = byuDomParser.parseFromString(html, 'text/html');
+  const singles = [];
+  const rangeFallbacks = [];
+  doc.querySelectorAll('.referencesblock li a').forEach(a => {
+    const onclick = a.getAttribute('onclick') || '';
+    const countText = a.querySelector('.citationcount')?.textContent?.replace(/[^\d]/g, '');
+    const citations = parseInt(countText, 10) || 1;
+    // onclick looks like: getSci('205', '3', '7', '') or getFilter('205', '3', '7', '')
+    const argsMatch = onclick.match(/\(\s*['"][^'"]*['"]\s*,\s*['"][^'"]*['"]\s*,\s*['"]([^'"]+)['"]/);
+    let verseExpr = argsMatch ? argsMatch[1].trim() : '';
+    if (!verseExpr) {
+      const refText = a.querySelector('.reference')?.textContent || '';
+      const colonMatch = refText.match(/:(.+)$/);
+      verseExpr = colonMatch ? colonMatch[1].trim() : '';
+    }
+    if (/^\d+$/.test(verseExpr)) {
+      const verse = parseInt(verseExpr, 10);
+      if (verse >= 1 && verse <= maxVerseInChapter) {
+        singles.push({ verse, citations });
+      }
+    } else {
+      const rangeMatch = verseExpr.match(/^(\d+)-(\d+)$/);
+      if (rangeMatch) {
+        const startV = parseInt(rangeMatch[1], 10);
+        if (startV >= 1 && startV <= maxVerseInChapter) {
+          rangeFallbacks.push({ verse: startV, citations });
+        }
       }
     }
-  } catch(e) {
-    // Timeout or network offline — fall through to curated verse
+  });
+  // Strongly prefer single verses (especially ones cited multiple times)
+  if (singles.length > 0) {
+    const multi = singles.filter(v => v.citations >= 2);
+    return multi.length > 0 ? multi : singles;
+  }
+  return rangeFallbacks;
+}
+
+function parseByuChapterTexts(html) {
+  const doc = byuDomParser.parseFromString(html, 'text/html');
+  const map = {};
+  doc.querySelectorAll('.versesblock li').forEach(li => {
+    const vSpan = li.querySelector('span.verse');
+    if (!vSpan) return;
+    const vNum = parseInt(vSpan.textContent.trim(), 10);
+    if (isNaN(vNum)) return;
+    const clone = li.cloneNode(true);
+    const clonedSpan = clone.querySelector('span.verse');
+    if (clonedSpan) clonedSpan.remove();
+    const cleaned = clone.textContent
+      .replace(/^\s*¶\s*/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned) map[vNum] = cleaned;
+  });
+  return map;
+}
+
+function getUsedVerseKeysSet() {
+  const used = new Set();
+  state.sessionVerses.forEach(item => {
+    if (item && item.ref) used.add(`${item.ref.bookName}|${item.ref.chapter}|${item.ref.verse}`);
+  });
+  verseQueue.forEach(item => {
+    if (item && item.ref) used.add(`${item.ref.bookName}|${item.ref.chapter}|${item.ref.verse}`);
+  });
+  return used;
+}
+
+function pickRandomMasteryFallback() {
+  const used = getUsedVerseKeysSet();
+  let pool = MASTERY_VERSES.filter(v => activeVols.includes(v.vol));
+  if (pool.length === 0) pool = MASTERY_VERSES;
+  const freshPool = pool.filter(v => !used.has(`${v.bookName}|${v.chapter}|${v.verse}`));
+  const finalPool = freshPool.length > 0 ? freshPool : pool;
+  const item = finalPool[Math.floor(Math.random() * finalPool.length)];
+  const ref = { bookName: item.bookName, chapter: item.chapter, verse: item.verse };
+  return {
+    ref,
+    text: item.text,
+    url: buildGospelLibraryUrl(item.bookName, item.chapter, item.verse),
+    byuUrl: buildByuUrl(item.bookName, item.chapter, item.verse),
+    citations: 0,
+  };
+}
+
+async function fetchRandomByuCitedVerse() {
+  const eligibleBooks = Object.keys(SCRIPTURE_DB)
+    .filter(name => activeVols.includes(SCRIPTURE_DB[name].vol) && BYU_BOOK_META[name]);
+  if (eligibleBooks.length === 0) return pickRandomMasteryFallback();
+
+  const used = getUsedVerseKeysSet();
+
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const bookName = pickWeighted(eligibleBooks, name => Math.pow(BYU_BOOK_META[name].cite, 0.65));
+    const meta = BYU_BOOK_META[bookName];
+    const numChapters = SCRIPTURE_DB[bookName].verses.length;
+    const isSingleChap = (numChapters === 1);
+
+    let chapList = byuBookChaptersCache[meta.id];
+    if (!chapList) {
+      const bookHtml = await fetchByuText(`https://scriptures.byu.edu/citation_index/citation_ajax/Any/1830/2026/all/s/f/${meta.id}?verses=`);
+      if (!bookHtml) continue;
+      if (isSingleChap) {
+        chapList = [{ chapter: 1, citations: meta.cite }];
+        byuBookChaptersCache[meta.id] = chapList;
+        byuChapterCitationsCache[`${meta.id}_1`] = parseByuCitedVerses(bookHtml, SCRIPTURE_DB[bookName].verses[0] || 200);
+      } else {
+        chapList = parseByuCitedChapters(bookHtml).filter(c => c.chapter <= numChapters);
+        byuBookChaptersCache[meta.id] = chapList;
+      }
+    }
+    if (!chapList || chapList.length === 0) continue;
+
+    const chosenChapObj = pickWeighted(chapList, c => Math.pow(c.citations, 0.9));
+    if (!chosenChapObj) continue;
+    const chapter = chosenChapObj.chapter;
+    const maxVerse = SCRIPTURE_DB[bookName].verses[chapter - 1] || 200;
+    const cacheKey = `${meta.id}_${chapter}`;
+
+    const needsCitations = !byuChapterCitationsCache[cacheKey];
+    const needsTexts = !byuChapterTextsCache[cacheKey];
+
+    const [citeHtml, textHtml] = await Promise.all([
+      needsCitations ? fetchByuText(`https://scriptures.byu.edu/citation_index/citation_ajax/Any/1830/2026/all/s/f/${meta.id}/${chapter}?verses=`) : Promise.resolve(null),
+      needsTexts ? fetchByuText(`https://scriptures.byu.edu/scriptures/scriptures_ajax/${meta.id}/${chapter}?verses=`) : Promise.resolve(null),
+    ]);
+
+    if (needsCitations && citeHtml) {
+      byuChapterCitationsCache[cacheKey] = parseByuCitedVerses(citeHtml, maxVerse);
+    }
+    if (needsTexts && textHtml) {
+      byuChapterTextsCache[cacheKey] = parseByuChapterTexts(textHtml);
+    }
+
+    const citedVerses = byuChapterCitationsCache[cacheKey];
+    const textsMap = byuChapterTextsCache[cacheKey];
+    if (!citedVerses || citedVerses.length === 0 || !textsMap) continue;
+
+    const freshVerses = citedVerses.filter(v => textsMap[v.verse] && !used.has(`${bookName}|${chapter}|${v.verse}`));
+    const validVerses = freshVerses.length > 0 ? freshVerses : citedVerses.filter(v => textsMap[v.verse]);
+    if (validVerses.length === 0) continue;
+
+    const chosenVerseObj = pickWeighted(validVerses, v => Math.pow(v.citations, 1.35));
+    if (!chosenVerseObj) continue;
+
+    const verse = chosenVerseObj.verse;
+    return {
+      ref: { bookName, chapter, verse },
+      text: textsMap[verse],
+      citations: chosenVerseObj.citations,
+      url: buildGospelLibraryUrl(bookName, chapter, verse),
+      byuUrl: buildByuUrl(bookName, chapter, verse),
+    };
   }
 
-  // Graceful Fallback: Choose a matching or curated verse so game NEVER freezes
-  const match = MASTERY_VERSES.find(m => m.bookName === ref.bookName && m.chapter === ref.chapter && m.verse === ref.verse);
-  if (match) return { text: match.text, url: null };
+  return pickRandomMasteryFallback();
+}
 
-  const sameVol = MASTERY_VERSES.filter(m => SCRIPTURE_DB[m.bookName]?.vol === SCRIPTURE_DB[ref.bookName]?.vol);
-  const fallback = sameVol.length > 0 ? sameVol[Math.floor(Math.random() * sameVol.length)] : MASTERY_VERSES[0];
-  ref.bookName = fallback.bookName;
-  ref.chapter = fallback.chapter;
-  ref.verse = fallback.verse;
-  return { text: fallback.text, url: null };
+async function fetchVerseItem(refOverride = null) {
+  if (refOverride) {
+    // Daily challenge or explicit ref: fetch clean verse text from BYU if available
+    if (refOverride.fallbackText) {
+      return {
+        ref: { bookName: refOverride.bookName, chapter: refOverride.chapter, verse: refOverride.verse },
+        text: refOverride.fallbackText,
+        citations: 0,
+        url: buildGospelLibraryUrl(refOverride.bookName, refOverride.chapter, refOverride.verse),
+        byuUrl: buildByuUrl(refOverride.bookName, refOverride.chapter, refOverride.verse),
+      };
+    }
+    const meta = BYU_BOOK_META[refOverride.bookName];
+    if (meta) {
+      const cacheKey = `${meta.id}_${refOverride.chapter}`;
+      if (!byuChapterTextsCache[cacheKey]) {
+        const html = await fetchByuText(`https://scriptures.byu.edu/scriptures/scriptures_ajax/${meta.id}/${refOverride.chapter}?verses=`);
+        if (html) byuChapterTextsCache[cacheKey] = parseByuChapterTexts(html);
+      }
+      const txt = byuChapterTextsCache[cacheKey]?.[refOverride.verse];
+      if (txt) {
+        return {
+          ref: refOverride,
+          text: txt,
+          citations: 0,
+          url: buildGospelLibraryUrl(refOverride.bookName, refOverride.chapter, refOverride.verse),
+          byuUrl: buildByuUrl(refOverride.bookName, refOverride.chapter, refOverride.verse),
+        };
+      }
+    }
+    return pickRandomMasteryFallback();
+  }
+
+  if (gameMode === 'mastery') {
+    return pickRandomMasteryFallback();
+  }
+
+  return await fetchRandomByuCitedVerse();
 }
 
 const PREFETCH_LIMIT = 3;
@@ -1983,12 +2282,11 @@ async function maintainQueue() {
   let failures = 0;
 
   while (verseQueue.length < PREFETCH_LIMIT && failures < 5 && myGen === queueGeneration) {
-    const ref = pickRandomRef();
     try {
-      const item = await fetchVerseWithTimeout(ref);
+      const item = await fetchVerseItem();
       if (myGen !== queueGeneration) break; // mode/volume changed mid-fetch; discard
       if (item && item.text) {
-        verseQueue.push({ ref, text: item.text, url: item.url });
+        verseQueue.push(item);
       } else {
         failures++;
       }
@@ -2091,6 +2389,7 @@ function updateProximityCompass(diff, guessBook, correctBook, guessVol, correctV
 // LOAD ROUND
 // =====================================================================
 async function loadRound() {
+  const myGen = queueGeneration;
   state.submitted = false;
   state.loading = true;
   state.guesses = 0;
@@ -2114,10 +2413,13 @@ async function loadRound() {
     roundLabel.textContent = `Daily Challenge`;
     
     try {
-      const item = await fetchVerseWithTimeout(dailyRef);
-      state.currentRef = dailyRef;
+      const item = await fetchVerseItem(dailyRef);
+      if (myGen !== queueGeneration) return;
+      state.currentRef = item.ref;
       state.currentUrl = item.url;
-      state.sessionVerses.push({ ref: dailyRef, url: item.url, text: item.text });
+      state.currentByuUrl = item.byuUrl;
+      state.currentCitations = item.citations || 0;
+      state.sessionVerses.push({ ref: item.ref, url: item.url, text: item.text });
       verseCard.classList.remove('loading');
       state.loading = false;
       skipBtn.disabled = false;
@@ -2146,29 +2448,23 @@ async function loadRound() {
   skipBtn.disabled = true;
   clueBtn.disabled = true;
   verseCard.classList.add('loading');
-  verseText.textContent = 'Preparing next scripture\u2026';
+  verseText.textContent = gameMode === 'scholar'
+    ? 'Finding a cited scripture from BYU Citation Index\u2026'
+    : 'Preparing next scripture\u2026';
   roundLabel.textContent = `Round ${state.round} \u2014 Find this verse:`;
-
-  maintainQueue();
-
-  // Wait for queue item (with fallback if queue is taking time)
-  let waitCount = 0;
-  while (verseQueue.length === 0 && waitCount < 10) {
-    await new Promise(r => setTimeout(r, 60));
-    waitCount++;
-  }
 
   let nextItem;
   if (verseQueue.length > 0) {
     nextItem = verseQueue.shift();
   } else {
-    // Queue not ready yet: fetch a matching verse directly instead of using mismatched text
-    const ref = pickRandomRef();
-    const item = await fetchVerseWithTimeout(ref);
-    nextItem = { ref, text: item.text, url: item.url };
+    nextItem = await fetchVerseItem();
+    if (myGen !== queueGeneration) return;
   }
+
   state.currentRef = nextItem.ref;
   state.currentUrl = nextItem.url;
+  state.currentByuUrl = nextItem.byuUrl || buildByuUrl(nextItem.ref.bookName, nextItem.ref.chapter, nextItem.ref.verse);
+  state.currentCitations = nextItem.citations || 0;
   state.sessionVerses.push({ ref: nextItem.ref, url: nextItem.url, text: nextItem.text });
 
   maintainQueue();
@@ -2496,14 +2792,7 @@ submitBtn.addEventListener('click', () => {
     }
     bestDisplay.textContent = state.best;
 
-    const volName = VOLUMES[correctVol]?.name || correctVol;
-    const refKey = `${correctBook} ${correctChap}:${correctVerse}`;
-    const officialLink = state.currentUrl ? `<a href="${state.currentUrl}" target="_blank" class="recap-link" style="margin-left:8px;">Open in Gospel Library ↗</a>` : "";
-    const isSaved = isVerseInJournal(refKey);
-    const journalBtnHtml = `<button class="journal-btn ${isSaved ? 'saved' : ''}" style="margin-left:8px;" onclick="toggleJournalSave('${refKey.replace(/'/g, "\\'")}', '${volName.replace(/'/g, "\\'")}', '${(state.currentUrl || '').replace(/'/g, "\\'")}', this)">${isSaved ? '★ Saved to Journal' : '☆ Save to Journal'}</button>`;
-    
-    answerReveal.innerHTML = `<strong>${refKey} (${volName})</strong>${officialLink}${journalBtnHtml}`;
-    answerReveal.classList.add('show');
+    renderAnswerReveal(correctBook, correctChap, correctVerse, correctVol);
 
     const wasGood = !failedRequirement;
     applyStreakBonus(wasGood);
@@ -2557,18 +2846,11 @@ skipBtn.addEventListener('click', () => {
   
   const ref = state.currentRef;
   const volKey = SCRIPTURE_DB[ref.bookName]?.vol;
-  const volName = VOLUMES[volKey]?.name || '';
   if (state.volumeStats && state.volumeStats[volKey]) {
     state.volumeStats[volKey].total++;
   }
 
-  const refKey = `${ref.bookName} ${ref.chapter}:${ref.verse}`;
-  const officialLink = state.currentUrl ? `<a href="${state.currentUrl}" target="_blank" class="recap-link" style="margin-left:8px;">Open in Gospel Library ↗</a>` : "";
-  const isSaved = isVerseInJournal(refKey);
-  const journalBtnHtml = `<button class="journal-btn ${isSaved ? 'saved' : ''}" style="margin-left:8px;" onclick="toggleJournalSave('${refKey.replace(/'/g, "\\'")}', '${volName.replace(/'/g, "\\'")}', '${(state.currentUrl || '').replace(/'/g, "\\'")}', this)">${isSaved ? '★ Saved to Journal' : '☆ Save to Journal'}</button>`;
-  
-  answerReveal.innerHTML = `<strong>${refKey} (${volName})</strong>${officialLink}${journalBtnHtml}`;
-  answerReveal.classList.add('show');
+  renderAnswerReveal(ref.bookName, ref.chapter, ref.verse, volKey);
   
   showFeedback(`Skipped \u2014 Miss ${state.misses}/3`, 'wrong');
   submitBtn.disabled = true;
@@ -2592,6 +2874,23 @@ skipBtn.addEventListener('click', () => {
   }
   showNextButton(false);
 });
+
+function renderAnswerReveal(bookName, chapter, verse, volKey) {
+  const volName = VOLUMES[volKey]?.name || volKey || '';
+  const refKey = `${bookName} ${chapter}:${verse}`;
+  const glUrl = state.currentUrl || buildGospelLibraryUrl(bookName, chapter, verse);
+  const byuUrl = state.currentByuUrl || buildByuUrl(bookName, chapter, verse);
+  const citeBadge = state.currentCitations > 0
+    ? `<span style="color:var(--text-dim); font-size:0.86rem; margin-left:8px;">• 📜 Cited ${state.currentCitations}× in BYU Citation Index</span>`
+    : '';
+  const byuLink = `<a href="${byuUrl}" target="_blank" class="recap-link" style="margin-left:8px;">BYU Citations ↗</a>`;
+  const officialLink = `<a href="${glUrl}" target="_blank" class="recap-link" style="margin-left:8px;">Gospel Library ↗</a>`;
+  const isSaved = isVerseInJournal(refKey);
+  const journalBtnHtml = `<button class="journal-btn ${isSaved ? 'saved' : ''}" style="margin-left:8px;" onclick="toggleJournalSave('${refKey.replace(/'/g, "\\'")}', '${volName.replace(/'/g, "\\'")}', '${glUrl.replace(/'/g, "\\'")}', this)">${isSaved ? '★ Saved to Journal' : '☆ Save to Journal'}</button>`;
+
+  answerReveal.innerHTML = `<strong>${refKey} (${volName})</strong>${citeBadge}<div style="margin-top:6px;">${byuLink}${officialLink}${journalBtnHtml}</div>`;
+  answerReveal.classList.add('show');
+}
 
 function showNextButton(isGameOver) {
   countdownWrapper.classList.add('show');
@@ -3463,7 +3762,6 @@ renderDailyUI();
 if (dailyChallengeMode && isDailyComplete()) {
   showDailyCompletedUI();
 } else {
-  maintainQueue();
   loadRound();
 }
 </script>
