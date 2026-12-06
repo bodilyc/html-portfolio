@@ -517,47 +517,212 @@
     box-shadow: 0 6px 20px rgba(201,168,76,0.5);
   }
 
-  /* Dropdowns */
-  .dropdowns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 18px;
+  /* Smart Breadcrumb + Active Step Picker */
+  .picker-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   }
-  .dropdown-group {
+  .picker-breadcrumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .crumb-btn {
+    background: rgba(13, 10, 5, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
+    min-width: 0;
   }
-  .dropdown-group label {
+  .crumb-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+  }
+  .crumb-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .crumb-btn.active {
+    border-color: var(--gold-light);
+    background: rgba(201, 168, 76, 0.14);
+    box-shadow: 0 0 0 1px rgba(240, 208, 128, 0.35);
+  }
+  .crumb-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(76, 175, 125, 0.14) !important;
+  }
+  .crumb-btn.wrong {
+    border-color: var(--red) !important;
+    background: rgba(224, 85, 85, 0.14) !important;
+  }
+  .crumb-btn.locked {
+    opacity: 0.85;
+  }
+  .crumb-label {
     font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
-    letter-spacing: 2px;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
     color: var(--text-dim);
     text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  select {
-    background: var(--bg-card);
+  .crumb-value {
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crumb-value.placeholder {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .picker-stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .picker-stage-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .picker-grid-vol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+  .picker-grid-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 7px;
+    max-height: 235px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .picker-grid-nums {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 7px;
+    max-height: 215px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .picker-grid-books::-webkit-scrollbar,
+  .picker-grid-nums::-webkit-scrollbar {
+    width: 6px;
+  }
+  .picker-grid-books::-webkit-scrollbar-thumb,
+  .picker-grid-nums::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  .tile-btn {
+    background: rgba(13, 10, 5, 0.75);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 1.05rem;
+    padding: 10px 8px;
+    min-height: 44px;
     font-family: 'EB Garamond', serif;
+    font-size: 1rem;
     cursor: pointer;
-    appearance: none;
-    width: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1,1 L6,7 L11,1' stroke='%23907a50' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    padding-right: 32px;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
-  select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,168,76,0.25); }
-  select:disabled { opacity: 0.4; cursor: not-allowed; }
-  select.correct { border-color: var(--green) !important; background-color: rgba(76,175,125,0.12); }
-  select.wrong { border-color: var(--red) !important; background-color: rgba(224,85,85,0.12); }
-  select.eliminated-book { color: #665236; text-decoration: line-through; }
+  .tile-btn.num-tile {
+    padding: 8px 4px;
+    font-size: 1.02rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tile-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.14);
+    color: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .tile-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .tile-btn.selected {
+    background: linear-gradient(135deg, rgba(184, 146, 42, 0.35), rgba(221, 184, 74, 0.25));
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(201, 168, 76, 0.25);
+  }
+  .tile-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(76, 175, 125, 0.22) !important;
+    color: #9be8bd !important;
+  }
+  .tile-btn.wrong-picked {
+    border-color: rgba(224, 85, 85, 0.55);
+    background: rgba(224, 85, 85, 0.1);
+    color: #b87373;
+    text-decoration: line-through;
+    opacity: 0.72;
+  }
+  .tile-btn.eliminated-book {
+    color: #665236;
+    text-decoration: line-through;
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .tile-btn:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 600px) {
+    .picker-breadcrumbs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .picker-grid-vol {
+      grid-template-columns: 1fr 1fr;
+    }
+    .picker-grid-vol .tile-btn:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+    .picker-grid-books {
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      max-height: 220px;
+    }
+    .picker-grid-nums {
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      max-height: 205px;
+    }
+  }
 
   /* Buttons */
   .btn-row {
@@ -1061,7 +1226,7 @@
   </div>
 
   <h1>&#x2721; Scripture Sleuth</h1>
-  <p class="subtitle">Identify where the verse comes from &mdash; one dropdown at a time.</p>
+  <p class="subtitle">Identify where the verse comes from &mdash; one tap at a time.</p>
   <p class="sub-instructions">Select Volume & Book (and Section for D&amp;C) to avoid a miss. Press <strong>Enter</strong> to submit.</p>
 </header>
 
@@ -1178,40 +1343,33 @@
       <button class="btn-next" id="nextBtn">Next &#10140;</button>
     </div>
 
-    <!-- Dropdowns section -->
-    <div class="dropdowns" id="dropdownsSection">
-      <div class="dropdown-group">
-        <label for="volSelect">Volume</label>
-        <select id="volSelect">
-          <option value="">— Select Volume —</option>
-          <option value="ot">Old Testament</option>
-          <option value="nt">New Testament</option>
-          <option value="bofm">Book of Mormon</option>
-          <option value="dc">Doctrine &amp; Covenants</option>
-          <option value="pgp">Pearl of Great Price</option>
-        </select>
+    <!-- Smart Breadcrumb + Active Step Picker -->
+    <div class="picker-container" id="dropdownsSection">
+      <div class="picker-breadcrumbs" id="pickerBreadcrumbs">
+        <button type="button" class="crumb-btn active" id="crumbVol" data-step="vol">
+          <span class="crumb-label"><span>1. Volume</span><span id="crumbVolIcon"></span></span>
+          <span class="crumb-value placeholder" id="crumbVolVal">Choose&hellip;</span>
+        </button>
+        <button type="button" class="crumb-btn" id="crumbBook" data-step="book" disabled>
+          <span class="crumb-label"><span>2. Book</span><span id="crumbBookIcon"></span></span>
+          <span class="crumb-value placeholder" id="crumbBookVal">&mdash;</span>
+        </button>
+        <button type="button" class="crumb-btn" id="crumbChap" data-step="chap" disabled>
+          <span class="crumb-label"><span id="chapLabel">3. Chapter</span><span id="crumbChapIcon"></span></span>
+          <span class="crumb-value placeholder" id="crumbChapVal">&mdash;</span>
+        </button>
+        <button type="button" class="crumb-btn" id="crumbVerse" data-step="verse" disabled>
+          <span class="crumb-label"><span>4. Verse</span><span id="crumbVerseIcon"></span></span>
+          <span class="crumb-value placeholder" id="crumbVerseVal">&mdash;</span>
+        </button>
       </div>
-      <div class="dropdown-group">
-        <div class="dropdown-label-row">
-          <label for="bookSelect">Book</label>
-          <input type="text" id="bookSearchInput" class="book-search-input" placeholder="🔍 Quick find..." autocomplete="off" disabled title="Type to filter books">
-        </div>
-        <select id="bookSelect" disabled>
-          <option value="">— Select Book —</option>
-        </select>
+
+      <div class="picker-stage-header">
+        <span class="picker-stage-title" id="pickerStageTitle">Select Volume</span>
+        <input type="text" id="bookSearchInput" class="book-search-input" placeholder="🔍 Quick find..." autocomplete="off" style="display:none;" title="Type to filter books">
       </div>
-      <div class="dropdown-group">
-        <label for="chapSelect" id="chapLabel">Chapter</label>
-        <select id="chapSelect" disabled>
-          <option value="">— Select Chapter —</option>
-        </select>
-      </div>
-      <div class="dropdown-group">
-        <label for="verseSelect">Verse</label>
-        <select id="verseSelect" disabled>
-          <option value="">— Select Verse —</option>
-        </select>
-      </div>
+
+      <div id="pickerGridArea"></div>
     </div>
 
     <!-- Action Buttons -->
@@ -1699,11 +1857,22 @@ fetchGlobalScores('scripture_sleuth').then(scores => {
 // =====================================================================
 // DOM REFS
 // =====================================================================
-const volSel   = document.getElementById('volSelect');
-const bookSel  = document.getElementById('bookSelect');
-const chapSel  = document.getElementById('chapSelect');
-const verseSel = document.getElementById('verseSelect');
-const chapLabel= document.getElementById('chapLabel');
+const crumbVol   = document.getElementById('crumbVol');
+const crumbBook  = document.getElementById('crumbBook');
+const crumbChap  = document.getElementById('crumbChap');
+const crumbVerse = document.getElementById('crumbVerse');
+const crumbVolVal   = document.getElementById('crumbVolVal');
+const crumbBookVal  = document.getElementById('crumbBookVal');
+const crumbChapVal  = document.getElementById('crumbChapVal');
+const crumbVerseVal = document.getElementById('crumbVerseVal');
+const crumbVolIcon  = document.getElementById('crumbVolIcon');
+const crumbBookIcon = document.getElementById('crumbBookIcon');
+const crumbChapIcon = document.getElementById('crumbChapIcon');
+const crumbVerseIcon= document.getElementById('crumbVerseIcon');
+const chapLabel     = document.getElementById('chapLabel');
+const pickerStageTitle = document.getElementById('pickerStageTitle');
+const pickerGridArea   = document.getElementById('pickerGridArea');
+const bookSearchInput  = document.getElementById('bookSearchInput');
 const submitBtn= document.getElementById('submitBtn');
 const clueBtn  = document.getElementById('clueBtn');
 const skipBtn  = document.getElementById('skipBtn');
@@ -2437,11 +2606,11 @@ async function loadRound() {
 
   // Handle single volume filter auto-selection
   if (activeVols.length === 1) {
-    volSel.value = activeVols[0];
-    volSel.disabled = true;
-    volSel.dispatchEvent(new Event('change'));
+    pickerState.lockedVol = true;
+    selectVolume(activeVols[0], true);
   } else {
-    volSel.disabled = false;
+    pickerState.lockedVol = false;
+    renderPicker();
   }
   
   submitBtn.disabled = true;
@@ -2480,107 +2649,278 @@ async function loadRound() {
 }
 
 // =====================================================================
-// DROPDOWNS CASCADE LOGIC
+// SMART BREADCRUMB + ACTIVE STEP PICKER LOGIC
 // =====================================================================
-function applyEliminatedBooks() {
-  if (!state.eliminatedBooks || state.eliminatedBooks.length === 0) return;
-  Array.from(bookSel.options).forEach(opt => {
-    if (state.eliminatedBooks.includes(opt.value)) {
-      opt.disabled = true;
-      opt.classList.add('eliminated-book');
-      if (!opt.textContent.startsWith('❌')) {
-        opt.textContent = `❌ ${opt.value}`;
-      }
+const VOLUME_SHORT = {
+  ot: 'Old Test.',
+  nt: 'New Test.',
+  bofm: 'B. of M.',
+  dc: 'D&C',
+  pgp: 'PGP'
+};
+
+const pickerState = {
+  vol: '',
+  book: '',
+  chap: null,
+  verse: null,
+  activeStep: 'vol',
+  lockedVol: false,
+  stepStatus: { vol: '', book: '', chap: '', verse: '' },
+  guessedWrong: { vols: new Set(), books: new Set(), chaps: new Set(), verses: new Set() },
+};
+
+function selectVolume(vol, silent = false) {
+  if (!silent) SFX.click();
+  pickerState.vol = vol;
+  pickerState.book = '';
+  pickerState.chap = null;
+  pickerState.verse = null;
+  pickerState.stepStatus = { vol: pickerState.lockedVol && pickerState.stepStatus.vol === 'correct' ? 'correct' : '', book: '', chap: '', verse: '' };
+  if (bookSearchInput) bookSearchInput.value = '';
+
+  const books = BOOKS_BY_VOL[vol] || [];
+  if (books.length === 1) {
+    // Smart Click-Saver: auto-select single-book volume (e.g. D&C)
+    pickerState.book = books[0];
+    const numChaps = SCRIPTURE_DB[books[0]]?.verses.length || 0;
+    if (numChaps === 1) {
+      pickerState.chap = 1;
+      pickerState.activeStep = 'verse';
+    } else {
+      pickerState.activeStep = 'chap';
     }
-  });
+  } else {
+    pickerState.activeStep = 'book';
+  }
+  renderPicker();
+  checkSubmit();
 }
 
-volSel.addEventListener('change', () => {
-  SFX.click();
-  bookSel.innerHTML = '<option value="">\u2014 Select Book \u2014</option>';
-  chapSel.innerHTML = '<option value="">\u2014 Select Chapter \u2014</option>';
-  verseSel.innerHTML = '<option value="">\u2014 Select Verse \u2014</option>';
-  chapSel.disabled = true;
-  verseSel.disabled = true;
-  bookSel.disabled = true;
-  bookSel.className = chapSel.className = verseSel.className = '';
-  
-  const bSearch = document.getElementById('bookSearchInput');
-  if (bSearch) {
-    bSearch.value = '';
-    bSearch.disabled = !volSel.value;
+function selectBook(bookName, silent = false) {
+  if (!silent) SFX.click();
+  pickerState.book = bookName;
+  pickerState.chap = null;
+  pickerState.verse = null;
+  pickerState.stepStatus.book = '';
+  pickerState.stepStatus.chap = '';
+  pickerState.stepStatus.verse = '';
+  if (bookSearchInput) bookSearchInput.value = '';
+
+  const numChaps = SCRIPTURE_DB[bookName]?.verses.length || 0;
+  if (numChaps === 1) {
+    // Smart Click-Saver: auto-select chapter 1 for single-chapter books (Enos, 4 Nephi, JS-H, etc.)
+    pickerState.chap = 1;
+    pickerState.activeStep = 'verse';
+  } else {
+    pickerState.activeStep = 'chap';
   }
+  renderPicker();
   checkSubmit();
+}
 
-  const vol = volSel.value;
-  if (!vol) return;
-  const books = BOOKS_BY_VOL[vol] || [];
-  books.forEach(name => {
-    const opt = document.createElement('option');
-    opt.value = name; opt.textContent = name;
-    bookSel.appendChild(opt);
-  });
-  applyEliminatedBooks();
-  bookSel.disabled = false;
-  chapLabel.textContent = VOLUMES[vol]?.chapLabel || 'Chapter';
-  setTimeout(() => {
-    if (bSearch && !bSearch.disabled) bSearch.focus();
-    else bookSel.focus();
-  }, 0);
-});
+function selectChap(chapNum, silent = false) {
+  if (!silent) SFX.click();
+  pickerState.chap = chapNum;
+  pickerState.verse = null;
+  pickerState.stepStatus.chap = '';
+  pickerState.stepStatus.verse = '';
+  pickerState.activeStep = 'verse';
+  renderPicker();
+  checkSubmit();
+}
 
-bookSel.addEventListener('change', () => {
+function selectVerse(verseNum, silent = false) {
+  if (!silent) SFX.click();
+  pickerState.verse = verseNum;
+  pickerState.stepStatus.verse = '';
+  renderPicker();
+  checkSubmit();
+}
+
+function setActiveStep(step) {
+  if (step === 'vol' && pickerState.lockedVol) return;
+  if (step === 'book' && !pickerState.vol) return;
+  if (step === 'chap' && !pickerState.book) return;
+  if (step === 'verse' && !pickerState.chap) return;
   SFX.click();
-  chapSel.innerHTML = '<option value="">\u2014 Select \u2014</option>';
-  verseSel.innerHTML = '<option value="">\u2014 Select Verse \u2014</option>';
-  chapSel.disabled = true;
-  verseSel.disabled = true;
-  chapSel.className = verseSel.className = '';
-  checkSubmit();
+  pickerState.activeStep = step;
+  renderPicker();
+}
 
-  const bookName = bookSel.value;
-  if (!bookName) return;
-  const data = SCRIPTURE_DB[bookName];
-  if (!data) return;
-  const numChaps = data.verses.length;
-  for (let c = 1; c <= numChaps; c++) {
-    const opt = document.createElement('option');
-    opt.value = c; opt.textContent = c;
-    chapSel.appendChild(opt);
+[crumbVol, crumbBook, crumbChap, crumbVerse].forEach(btn => {
+  if (btn) {
+    btn.addEventListener('click', () => setActiveStep(btn.dataset.step));
   }
-  chapSel.disabled = false;
-  setTimeout(() => chapSel.focus(), 0);
 });
 
-chapSel.addEventListener('change', () => {
-  SFX.click();
-  verseSel.innerHTML = '<option value="">\u2014 Select Verse \u2014</option>';
-  verseSel.disabled = true;
-  verseSel.className = '';
-  checkSubmit();
-
-  const bookName = bookSel.value;
-  const chapNum  = parseInt(chapSel.value);
-  if (!bookName || !chapNum) return;
-  const data = SCRIPTURE_DB[bookName];
-  if (!data) return;
-  const numVerses = data.verses[chapNum - 1] || 30;
-  for (let v = 1; v <= numVerses; v++) {
-    const opt = document.createElement('option');
-    opt.value = v; opt.textContent = v;
-    verseSel.appendChild(opt);
+function applyEliminatedBooks() {
+  if (pickerState.activeStep === 'book') {
+    renderPicker();
   }
-  verseSel.disabled = false;
-  setTimeout(() => verseSel.focus(), 0);
-});
+}
 
-verseSel.addEventListener('change', () => {
-  SFX.click();
-  checkSubmit();
-});
+function renderPicker() {
+  const isDc = pickerState.vol === 'dc';
+  chapLabel.textContent = isDc ? '3. Section' : '3. Chapter';
+
+  // Update breadcrumbs
+  const updateCrumb = (btn, valEl, iconEl, valText, isPlaceholder, status, stepName, disabled, locked) => {
+    btn.classList.toggle('active', pickerState.activeStep === stepName);
+    btn.classList.toggle('correct', status === 'correct');
+    btn.classList.toggle('wrong', status === 'wrong');
+    btn.classList.toggle('locked', !!locked);
+    btn.disabled = !!disabled;
+    valEl.textContent = valText;
+    valEl.classList.toggle('placeholder', !!isPlaceholder);
+    iconEl.textContent = status === 'correct' ? '✓' : status === 'wrong' ? '✗' : locked ? '🔒' : '';
+  };
+
+  updateCrumb(
+    crumbVol, crumbVolVal, crumbVolIcon,
+    pickerState.vol ? (VOLUME_SHORT[pickerState.vol] || VOLUMES[pickerState.vol]?.name) : 'Choose…',
+    !pickerState.vol, pickerState.stepStatus.vol, 'vol',
+    false, pickerState.lockedVol
+  );
+
+  updateCrumb(
+    crumbBook, crumbBookVal, crumbBookIcon,
+    pickerState.book ? (isDc ? 'D&C' : pickerState.book) : '—',
+    !pickerState.book, pickerState.stepStatus.book, 'book',
+    !pickerState.vol || (BOOKS_BY_VOL[pickerState.vol]?.length === 1),
+    BOOKS_BY_VOL[pickerState.vol]?.length === 1
+  );
+
+  const isSingleChapBook = pickerState.book && SCRIPTURE_DB[pickerState.book]?.verses.length === 1;
+  updateCrumb(
+    crumbChap, crumbChapVal, crumbChapIcon,
+    pickerState.chap ? `${isDc ? 'Sec. ' : 'Ch. '}${pickerState.chap}` : '—',
+    !pickerState.chap, pickerState.stepStatus.chap, 'chap',
+    !pickerState.book || isSingleChapBook,
+    isSingleChapBook
+  );
+
+  updateCrumb(
+    crumbVerse, crumbVerseVal, crumbVerseIcon,
+    pickerState.verse ? `v. ${pickerState.verse}` : '—',
+    !pickerState.verse, pickerState.stepStatus.verse, 'verse',
+    !pickerState.chap, false
+  );
+
+  // Stage header + search bar visibility
+  if (bookSearchInput) {
+    const showBookSearch = (pickerState.activeStep === 'book' && (BOOKS_BY_VOL[pickerState.vol]?.length || 0) > 6);
+    bookSearchInput.style.display = showBookSearch ? 'block' : 'none';
+    bookSearchInput.disabled = !showBookSearch || state.submitted;
+  }
+
+  pickerGridArea.innerHTML = '';
+
+  if (pickerState.activeStep === 'vol') {
+    pickerStageTitle.textContent = 'Step 1 — Tap a Volume';
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid-vol';
+    Object.entries(VOLUMES).forEach(([key, info]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tile-btn';
+      btn.textContent = info.name;
+      if (pickerState.vol === key) {
+        btn.classList.add('selected');
+        if (pickerState.stepStatus.vol === 'correct') btn.classList.add('correct');
+      } else if (pickerState.guessedWrong.vols.has(key)) {
+        btn.classList.add('wrong-picked');
+      }
+      if (state.submitted || pickerState.lockedVol) btn.disabled = true;
+      btn.addEventListener('click', () => selectVolume(key));
+      grid.appendChild(btn);
+    });
+    pickerGridArea.appendChild(grid);
+  } else if (pickerState.activeStep === 'book') {
+    const volName = VOLUMES[pickerState.vol]?.name || '';
+    pickerStageTitle.textContent = `Step 2 — Tap Book (${volName})`;
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid-books';
+    const query = bookSearchInput ? bookSearchInput.value.trim().toLowerCase() : '';
+    const books = (BOOKS_BY_VOL[pickerState.vol] || []).filter(b => !query || b.toLowerCase().includes(query));
+
+    if (books.length === 0) {
+      const emptyMsg = document.createElement('div');
+      emptyMsg.style.cssText = 'grid-column: 1 / -1; text-align: center; color: var(--text-dim); padding: 14px; font-style: italic;';
+      emptyMsg.textContent = 'No matching books found.';
+      grid.appendChild(emptyMsg);
+    } else {
+      books.forEach(name => {
+        const isElim = state.eliminatedBooks && state.eliminatedBooks.includes(name);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn';
+        btn.textContent = isElim ? `❌ ${name}` : name;
+        if (isElim) {
+          btn.classList.add('eliminated-book');
+          btn.disabled = true;
+        } else {
+          if (pickerState.book === name) {
+            btn.classList.add('selected');
+            if (pickerState.stepStatus.book === 'correct') btn.classList.add('correct');
+          } else if (pickerState.guessedWrong.books.has(name)) {
+            btn.classList.add('wrong-picked');
+          }
+          if (state.submitted) btn.disabled = true;
+          btn.addEventListener('click', () => selectBook(name));
+        }
+        grid.appendChild(btn);
+      });
+    }
+    pickerGridArea.appendChild(grid);
+  } else if (pickerState.activeStep === 'chap') {
+    const numChaps = SCRIPTURE_DB[pickerState.book]?.verses.length || 0;
+    pickerStageTitle.textContent = `Step 3 — Tap ${isDc ? 'Section' : 'Chapter'} (${pickerState.book})`;
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid-nums';
+    for (let c = 1; c <= numChaps; c++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tile-btn num-tile';
+      btn.textContent = c;
+      if (pickerState.chap === c) {
+        btn.classList.add('selected');
+        if (pickerState.stepStatus.chap === 'correct') btn.classList.add('correct');
+      } else if (pickerState.guessedWrong.chaps.has(`${pickerState.book}|${c}`)) {
+        btn.classList.add('wrong-picked');
+      }
+      if (state.submitted) btn.disabled = true;
+      btn.addEventListener('click', () => selectChap(c));
+      grid.appendChild(btn);
+    }
+    pickerGridArea.appendChild(grid);
+  } else if (pickerState.activeStep === 'verse') {
+    const data = SCRIPTURE_DB[pickerState.book];
+    const numVerses = (data && pickerState.chap) ? (data.verses[pickerState.chap - 1] || 30) : 30;
+    pickerStageTitle.textContent = `Step 4 — Tap Verse (${pickerState.book} ${pickerState.chap})`;
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid-nums';
+    for (let v = 1; v <= numVerses; v++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tile-btn num-tile';
+      btn.textContent = v;
+      if (pickerState.verse === v) {
+        btn.classList.add('selected');
+        if (pickerState.stepStatus.verse === 'correct') btn.classList.add('correct');
+      } else if (pickerState.guessedWrong.verses.has(`${pickerState.book}|${pickerState.chap}|${v}`)) {
+        btn.classList.add('wrong-picked');
+      }
+      if (state.submitted) btn.disabled = true;
+      btn.addEventListener('click', () => selectVerse(v));
+      grid.appendChild(btn);
+    }
+    pickerGridArea.appendChild(grid);
+  }
+}
 
 function checkSubmit() {
-  submitBtn.disabled = !(!state.submitted && volSel.value);
+  submitBtn.disabled = !(!state.submitted && pickerState.vol);
 }
 
 // =====================================================================
@@ -2597,8 +2937,10 @@ clueBtn.addEventListener('click', () => {
 
   if (state.cluesUsedThisRound === 1) {
     // Clue 1: Auto-reveal and lock Volume
-    volSel.value = correctVol;
-    volSel.dispatchEvent(new Event('change'));
+    pickerState.lockedVol = true;
+    selectVolume(correctVol, true);
+    pickerState.stepStatus.vol = 'correct';
+    renderPicker();
     updateProximityCompass(-1, '', '', correctVol, correctVol);
     showFeedback(`💡 Clue: This verse is from the ${volName}! (-250 pts)`, 'partial');
   } else if (state.cluesUsedThisRound === 2) {
@@ -2607,12 +2949,14 @@ clueBtn.addEventListener('click', () => {
     const wrongBooks = books.filter(b => b !== ref.bookName);
     const toEliminate = wrongBooks.sort(() => 0.5 - Math.random()).slice(0, Math.ceil(wrongBooks.length / 2));
     state.eliminatedBooks = toEliminate;
-    
-    if (volSel.value !== correctVol) {
-      volSel.value = correctVol;
-      volSel.dispatchEvent(new Event('change'));
+    pickerState.lockedVol = true;
+
+    if (pickerState.vol !== correctVol || toEliminate.includes(pickerState.book)) {
+      selectVolume(correctVol, true);
+      pickerState.stepStatus.vol = 'correct';
+      renderPicker();
     } else {
-      applyEliminatedBooks();
+      renderPicker();
     }
     showFeedback(`💡 Clue: Eliminated 50% of the wrong books in ${volName}!`, 'partial');
   } else {
@@ -2698,20 +3042,26 @@ submitBtn.addEventListener('click', () => {
   const correctChap = ref.chapter;
   const correctVerse= ref.verse;
 
-  const guessVol  = volSel.value;
-  const guessBook = bookSel.value;
-  const guessChap = parseInt(chapSel.value);
-  const guessVerse= parseInt(verseSel.value);
+  const guessVol  = pickerState.vol;
+  const guessBook = pickerState.book;
+  const guessChap = pickerState.chap !== null ? parseInt(pickerState.chap, 10) : NaN;
+  const guessVerse= pickerState.verse !== null ? parseInt(pickerState.verse, 10) : NaN;
 
   const rightVol   = guessVol  === correctVol;
   const rightBook  = guessBook === correctBook;
   const rightChap  = guessChap === correctChap;
   const rightVerse = guessVerse=== correctVerse;
 
-  markSel(volSel,   rightVol);
-  markSel(bookSel,  rightBook);
-  markSel(chapSel,  rightChap);
-  markSel(verseSel, rightVerse);
+  pickerState.stepStatus = {
+    vol:   rightVol ? 'correct' : 'wrong',
+    book:  guessBook ? (rightBook ? 'correct' : 'wrong') : '',
+    chap:  !isNaN(guessChap) ? (rightChap ? 'correct' : 'wrong') : '',
+    verse: !isNaN(guessVerse) ? (rightVerse ? 'correct' : 'wrong') : '',
+  };
+  if (guessVol && !rightVol) pickerState.guessedWrong.vols.add(guessVol);
+  if (guessBook && !rightBook) pickerState.guessedWrong.books.add(guessBook);
+  if (guessBook && !isNaN(guessChap) && !rightChap) pickerState.guessedWrong.chaps.add(`${guessBook}|${guessChap}`);
+  if (guessBook && !isNaN(guessChap) && !isNaN(guessVerse) && !rightVerse) pickerState.guessedWrong.verses.add(`${guessBook}|${guessChap}|${guessVerse}`);
 
   let diff = -1;
   if (guessBook && !isNaN(guessChap) && !isNaN(guessVerse)) {
@@ -2734,6 +3084,7 @@ submitBtn.addEventListener('click', () => {
     submitBtn.disabled = true;
     skipBtn.disabled = true;
     clueBtn.disabled = true;
+    renderPicker();
 
     // Failure check: volume + book required (and section for D&C)
     let failedRequirement = false;
@@ -2826,7 +3177,18 @@ submitBtn.addEventListener('click', () => {
 
     showNextButton(false);
   } else {
-    // Partial guess remaining
+    // Partial guess remaining: jump picker straight to the next step to adjust
+    if (!rightVol) {
+      pickerState.activeStep = 'vol';
+    } else if (!rightBook) {
+      pickerState.activeStep = 'book';
+    } else if (!rightChap) {
+      pickerState.activeStep = 'chap';
+    } else {
+      pickerState.activeStep = 'verse';
+    }
+    renderPicker();
+
     if (diff !== -1 && diff < 80) SFX.warm();
     else SFX.cold();
     showFeedback(`Guess ${state.guesses}/3 \u2014 Adjust your choices!`, 'wrong');
@@ -2856,6 +3218,7 @@ skipBtn.addEventListener('click', () => {
   submitBtn.disabled = true;
   skipBtn.disabled = true;
   clueBtn.disabled = true;
+  renderPicker();
   applyStreakBonus(false);
   state.shareEmojis.push('skip');
   addHistoryEntry(ref, 0, 'skip');
@@ -2911,30 +3274,18 @@ function showNextButton(isGameOver) {
 // =====================================================================
 // HELPERS
 // =====================================================================
-function markSel(sel, correct) {
-  sel.className = correct ? 'correct' : 'wrong';
-}
-function showFeedback(msg, cls) {
-  feedbackBar.textContent = msg;
-  feedbackBar.className = 'feedback-bar ' + cls;
-}
-function clearFeedback() {
-  feedbackBar.textContent = '';
-  feedbackBar.className = 'feedback-bar';
-  answerReveal.textContent = '';
-  answerReveal.classList.remove('show');
-  countdownWrapper.classList.remove('show');
-  proximityContainer.classList.remove('show');
-  streakBanner.classList.remove('show');
-}
 function resetDropdowns() {
-  volSel.value = '';
-  bookSel.innerHTML = '<option value="">\u2014 Select Book \u2014</option>';
-  chapSel.innerHTML  = '<option value="">\u2014 Select Chapter \u2014</option>';
-  verseSel.innerHTML = '<option value="">\u2014 Select Verse \u2014</option>';
-  bookSel.disabled = chapSel.disabled = verseSel.disabled = true;
-  volSel.className = bookSel.className = chapSel.className = verseSel.className = '';
-  chapLabel.textContent = 'Chapter';
+  pickerState.vol = '';
+  pickerState.book = '';
+  pickerState.chap = null;
+  pickerState.verse = null;
+  pickerState.activeStep = 'vol';
+  pickerState.lockedVol = false;
+  pickerState.stepStatus = { vol: '', book: '', chap: '', verse: '' };
+  pickerState.guessedWrong = { vols: new Set(), books: new Set(), chaps: new Set(), verses: new Set() };
+  if (bookSearchInput) bookSearchInput.value = '';
+  renderPicker();
+  checkSubmit();
 }
 function updatePips() {
   for (let i = 0; i < 3; i++) {
@@ -3321,9 +3672,22 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function showFeedback(msg, cls) {
+  feedbackBar.textContent = msg;
+  feedbackBar.className = 'feedback-bar ' + cls;
+}
+function clearFeedback() {
+  feedbackBar.textContent = '';
+  feedbackBar.className = 'feedback-bar';
+  answerReveal.textContent = '';
+  answerReveal.classList.remove('show');
+  countdownWrapper.classList.remove('show');
+  proximityContainer.classList.remove('show');
+  streakBanner.classList.remove('show');
+}
 function focusFirstInput() {
-  const target = [volSel, bookSel, chapSel, verseSel].find(s => !s.disabled);
-  if (target) target.focus();
+  const firstTile = pickerGridArea?.querySelector('button.tile-btn:not(:disabled)');
+  if (firstTile) firstTile.focus();
 }
 
 // =====================================================================
@@ -3712,37 +4076,23 @@ if (exportJournalBtn) {
 }
 
 // Book quick search / typeahead
-const bookSearchInput = document.getElementById('bookSearchInput');
 if (bookSearchInput) {
   bookSearchInput.addEventListener('input', () => {
+    renderPicker();
     const query = bookSearchInput.value.trim().toLowerCase();
-    const currentVol = volSel.value;
-    if (!currentVol) return;
-    const books = BOOKS_BY_VOL[currentVol] || [];
-    bookSel.innerHTML = '<option value="">— Select Book —</option>';
-    
-    books.forEach(name => {
-      if (!query || name.toLowerCase().includes(query)) {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        bookSel.appendChild(opt);
+    if (query) {
+      const enabledButtons = Array.from(pickerGridArea.querySelectorAll('button.tile-btn:not(:disabled)'));
+      if (enabledButtons.length === 1) {
+        enabledButtons[0].click();
       }
-    });
-    applyEliminatedBooks();
-
-    if (query && bookSel.options.length === 2) {
-      bookSel.value = bookSel.options[1].value;
-      bookSel.dispatchEvent(new Event('change'));
     }
   });
 
   bookSearchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === 'Tab') {
-      if (bookSel.options.length > 1 && bookSel.options[1].value) {
-        bookSel.value = bookSel.options[1].value;
-        bookSel.dispatchEvent(new Event('change'));
-        chapSel.focus();
+      const firstMatch = pickerGridArea.querySelector('button.tile-btn:not(:disabled)');
+      if (firstMatch) {
+        firstMatch.click();
         e.preventDefault();
       }
     }
