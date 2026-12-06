@@ -32,7 +32,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 16px 80px 16px;
+    padding: 12px 14px 48px 14px;
     background-image:
       radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
       radial-gradient(ellipse at 80% 80%, rgba(91,90,50,0.07) 0%, transparent 60%),
@@ -41,31 +41,33 @@
   
   header {
     text-align: center;
-    margin-bottom: 20px;
-    padding-top: 6px;
+    margin-bottom: 12px;
+    padding-top: 2px;
     position: relative;
-    max-width: 800px;
+    max-width: 1100px;
     width: 100%;
   }
   .header-top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .audio-toggle-btn {
     background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--gold);
     font-family: 'Cinzel', serif;
-    font-size: 0.75rem;
-    padding: 6px 12px;
+    font-size: 0.72rem;
+    padding: 5px 10px;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     letter-spacing: 1px;
   }
   .audio-toggle-btn:hover {
@@ -76,28 +78,24 @@
   
   header h1 {
     font-family: 'Cinzel', serif;
-    font-size: 2.8rem;
-    letter-spacing: 4px;
+    font-size: 2.15rem;
+    letter-spacing: 3px;
     color: var(--gold-light);
     text-shadow: 0 0 30px rgba(201,168,76,0.45);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
   header p.subtitle { 
     color: var(--text-dim); 
-    font-size: 1.05rem; 
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.92rem; 
+    font-family: 'EB Garamond', Georgia, serif;
   }
   header p.sub-instructions {
-    font-size: 0.85rem; 
-    margin-top: 4px; 
-    opacity: 0.8;
-    color: var(--text-dim);
-    font-family: 'EB Garamond', serif;
+    display: none;
   }
 
   .game-layout-container {
     display: flex;
-    gap: 30px;
+    gap: 24px;
     width: 100%;
     max-width: 1100px;
     justify-content: center;
@@ -106,15 +104,17 @@
   }
   .game-wrapper {
     flex: 1;
-    min-width: 320px;
+    min-width: 300px;
     max-width: 760px;
   }
   .sidebar-leaderboard {
-    width: 290px;
+    width: 280px;
+    position: sticky;
+    top: 16px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
   }
   .sidebar-leaderboard h3 {
@@ -175,26 +175,26 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .mode-selector {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 4px;
+    padding: 3px;
   }
   .mode-btn {
     background: transparent;
     border: none;
     color: var(--text-dim);
     font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
-    letter-spacing: 1px;
-    padding: 6px 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+    padding: 5px 10px;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
@@ -212,22 +212,22 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 5px;
+    margin-bottom: 0;
     font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--text-dim);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
   }
   .volume-filters label {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 6px;
     transition: all 0.2s;
   }
@@ -274,42 +274,45 @@
     align-items: center;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 20px;
-    margin-bottom: 18px;
+    border-radius: 10px;
+    padding: 9px 16px;
+    margin-bottom: 10px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
   }
   .stat { text-align: center; }
   .stat-label {
-    font-size: 0.68rem;
-    letter-spacing: 2px;
+    font-size: 0.64rem;
+    letter-spacing: 1.5px;
     color: var(--text-dim);
     font-family: 'Cinzel', serif;
     text-transform: uppercase;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
   .stat-value {
-    font-size: 1.7rem;
+    font-size: 1.35rem;
     font-weight: 600;
     color: var(--gold-light);
-    line-height: 1;
+    line-height: 1.05;
     font-family: 'Cinzel', serif;
   }
   .stat-value.score { color: var(--gold-light); }
-  .miss-pips { display: flex; gap: 6px; margin-top: 4px; justify-content: center; }
-  .pip { width: 14px; height: 14px; border-radius: 50%; background: var(--border); border: 1px solid #5a4a2a; transition: all 0.3s; }
+  .miss-pips { display: flex; gap: 5px; margin-top: 3px; justify-content: center; }
+  .pip { width: 12px; height: 12px; border-radius: 50%; background: var(--border); border: 1px solid #5a4a2a; transition: all 0.3s; }
   .pip.used { background: var(--red); border-color: #ff3333; box-shadow: 0 0 8px rgba(224,85,85,0.6); }
 
-  /* Speed bonus indicator */
+  /* Speed bonus indicator (flush bottom strip in stats-bar / above verse) */
   .speed-bar-container {
     width: 100%;
     height: 4px;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.06);
     border-radius: 2px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-top: -6px;
+    margin-bottom: 10px;
     display: none;
   }
   .speed-bar-container.active { display: block; }
@@ -325,45 +328,91 @@
   .verse-card {
     background: linear-gradient(135deg, #1c1508, #2a1f0c);
     border: 1px solid var(--gold);
-    border-radius: 14px;
-    padding: 34px 38px;
-    margin-bottom: 18px;
+    border-radius: 12px;
+    padding: 14px 26px 22px 26px;
+    margin-bottom: 12px;
     position: relative;
-    box-shadow: 0 6px 35px rgba(201,168,76,0.12), inset 0 1px 0 rgba(201,168,76,0.2);
-    min-height: 140px;
+    box-shadow: 0 6px 30px rgba(201,168,76,0.12), inset 0 1px 0 rgba(201,168,76,0.2);
+    min-height: 118px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .verse-card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+    padding-bottom: 7px;
+    margin-bottom: 2px;
+  }
+  .round-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .guess-tracker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .guess-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .gdot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 6px rgba(240, 208, 128, 0.45);
+    transition: all 0.25s;
+  }
+  .gdot.used {
+    background: rgba(224, 85, 85, 0.35);
+    border: 1px solid rgba(224, 85, 85, 0.65);
+    box-shadow: none;
   }
   .verse-card .corner-ornament {
     position: absolute;
-    font-size: 0.9rem;
-    color: rgba(201,168,76,0.4);
+    font-size: 0.85rem;
+    color: rgba(201,168,76,0.35);
     user-select: none;
   }
-  .verse-card .corner-tl { top: 8px; left: 10px; }
-  .verse-card .corner-tr { top: 8px; right: 10px; }
-  .verse-card .corner-bl { bottom: 8px; left: 10px; }
-  .verse-card .corner-br { bottom: 8px; right: 10px; }
+  .verse-card .corner-tl { top: 6px; left: 8px; display: none; }
+  .verse-card .corner-tr { top: 6px; right: 8px; display: none; }
+  .verse-card .corner-bl { bottom: 6px; left: 8px; }
+  .verse-card .corner-br { bottom: 6px; right: 8px; }
   
   .verse-card::before {
-    content: '\201C'; position: absolute; top: 6px; left: 20px;
-    font-size: 5rem; color: rgba(201,168,76,0.15); line-height: 1; font-family: Georgia, serif;
+    content: '\201C'; position: absolute; top: 34px; left: 14px;
+    font-size: 3.8rem; color: rgba(201,168,76,0.12); line-height: 1; font-family: Georgia, serif;
     pointer-events: none;
   }
   .verse-card::after {
-    content: '\201D'; position: absolute; bottom: -12px; right: 20px;
-    font-size: 5rem; color: rgba(201,168,76,0.15); line-height: 1; font-family: Georgia, serif;
+    content: '\201D'; position: absolute; bottom: -10px; right: 16px;
+    font-size: 3.8rem; color: rgba(201,168,76,0.12); line-height: 1; font-family: Georgia, serif;
     pointer-events: none;
   }
   #verseText {
-    font-size: 1.45rem;
-    line-height: 1.8;
+    font-size: 1.3rem;
+    line-height: 1.65;
     text-align: center;
     color: var(--text);
     font-family: 'EB Garamond', Georgia, serif;
     font-weight: 400;
+    padding: 4px 8px;
   }
   #verseText .clue-highlight {
     color: #ffea79;
@@ -379,37 +428,38 @@
   }
   @keyframes pulse { 0%,100% { opacity:0.35; } 50% { opacity:1; } }
 
-  .round-label {
-    font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    color: var(--text-dim);
-    text-align: center;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-
-  /* Answer reveal */
+  /* Answer reveal inside bottom of Verse Card */
   #answerReveal {
+    display: none;
+    width: 100%;
     font-family: 'Cinzel', serif;
     color: var(--gold-light);
     text-align: center;
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    min-height: 26px;
-    margin-bottom: 12px;
-    opacity: 0;
-    transition: opacity 0.4s ease;
+    font-size: 1rem;
+    letter-spacing: 0.8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(201, 168, 76, 0.25);
+    animation: fadeIn 0.25s ease;
   }
-  #answerReveal.show { opacity: 1; }
+  #answerReveal.show { display: block; }
+
+  /* Feedback & Closeness Zone */
+  .feedback-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .feedback-zone.has-content {
+    margin-bottom: 10px;
+  }
 
   /* Proximity / Closeness Compass */
   .proximity-container {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 16px;
-    margin-bottom: 14px;
+    padding: 9px 14px;
     display: none;
     animation: fadeIn 0.3s ease;
   }
@@ -419,11 +469,11 @@
     justify-content: space-between;
     align-items: center;
     font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 1.5px;
     color: var(--text-dim);
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .proximity-badge {
     font-weight: 600;
@@ -431,7 +481,7 @@
   }
   .proximity-track {
     width: 100%;
-    height: 10px;
+    height: 8px;
     background: #110d05;
     border: 1px solid var(--border);
     border-radius: 5px;
@@ -447,58 +497,54 @@
   }
   .proximity-desc {
     text-align: center;
-    font-size: 0.92rem;
-    margin-top: 6px;
+    font-size: 0.88rem;
+    margin-top: 5px;
     color: var(--text);
     font-family: 'EB Garamond', serif;
   }
 
   /* Feedback bar */
   .feedback-bar {
+    display: none;
     text-align: center;
-    font-size: 1.15rem;
-    min-height: 28px;
-    padding: 6px;
-    transition: opacity 0.3s;
-    border-radius: 6px;
-    margin-bottom: 10px;
+    font-size: 1.05rem;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(33, 27, 14, 0.85);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.25s ease;
   }
-  .feedback-bar.right { color: var(--green); }
-  .feedback-bar.wrong { color: var(--red); }
-  .feedback-bar.partial { color: var(--blue); }
+  .feedback-bar.right { display: block; color: var(--green); border-color: rgba(76, 175, 125, 0.45); background: rgba(76, 175, 125, 0.1); }
+  .feedback-bar.wrong { display: block; color: var(--red); border-color: rgba(224, 85, 85, 0.4); background: rgba(224, 85, 85, 0.08); }
+  .feedback-bar.partial { display: block; color: var(--blue); border-color: rgba(91, 155, 213, 0.4); background: rgba(91, 155, 213, 0.08); }
 
   /* Streak banner */
   .streak-banner {
     display: none;
     text-align: center;
     font-family: 'Cinzel', serif;
-    font-size: 1.05rem;
-    letter-spacing: 2px;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
     color: var(--gold-light);
-    margin-bottom: 12px;
     animation: streakPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
   .streak-banner.show { display: block; }
   @keyframes streakPop { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
 
-  /* Next round button */
+  /* Next round button (lives in the bottom action zone!) */
   .countdown-wrapper {
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     gap: 16px;
-    margin-top: 8px;
-    margin-bottom: 10px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
+    margin-bottom: 14px;
   }
   .countdown-wrapper.show {
-    opacity: 1;
-    pointer-events: auto;
+    display: flex;
+    animation: fadeIn 0.25s ease;
   }
   .btn-next {
-    padding: 10px 26px;
+    padding: 12px 32px;
     font-size: 0.95rem;
     text-transform: uppercase;
     font-family: 'Cinzel', serif;
@@ -510,7 +556,7 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+    box-shadow: 0 4px 15px rgba(201,168,76,0.35);
   }
   .btn-next:hover {
     transform: translateY(-2px);
@@ -960,12 +1006,13 @@
   }
 
   @media (max-width: 600px) {
-    header h1 { font-size: 2.1rem; }
-    .dropdowns { grid-template-columns: 1fr; }
-    .verse-card { padding: 24px 20px; }
-    #verseText { font-size: 1.15rem; }
-    .stats-bar { padding: 10px 14px; }
-    .stat-value { font-size: 1.35rem; }
+    header h1 { font-size: 1.75rem; letter-spacing: 2px; }
+    header p.subtitle { font-size: 0.85rem; }
+    .verse-card { padding: 12px 16px 18px 16px; min-height: 100px; }
+    #verseText { font-size: 1.12rem; line-height: 1.55; padding: 2px 2px; }
+    .stats-bar { padding: 8px 12px; }
+    .stat-value { font-size: 1.2rem; }
+    .btn { padding: 11px 16px; font-size: 0.8rem; }
   }
 
   /* Quick Book Filter */
@@ -1226,8 +1273,7 @@
   </div>
 
   <h1>&#x2721; Scripture Sleuth</h1>
-  <p class="subtitle">Identify where the verse comes from &mdash; one tap at a time.</p>
-  <p class="sub-instructions">Select Volume & Book (and Section for D&amp;C) to avoid a miss. Press <strong>Enter</strong> to submit.</p>
+  <p class="subtitle">Identify the verse &mdash; select Volume &amp; Book (plus Section for D&amp;C) to avoid a miss. Press <strong>Enter</strong> to submit.</p>
 </header>
 
 <div class="game-layout-container">
@@ -1311,36 +1357,41 @@
       <div class="speed-bar-fill" id="speedBarFill"></div>
     </div>
 
-    <div class="round-label" id="roundLabel">Round 1 &mdash; Find this verse:</div>
-
-    <!-- Verse Card with corner ornaments -->
+    <!-- Verse Card with integrated header & answer reveal -->
     <div class="verse-card" id="verseCard">
       <span class="corner-ornament corner-tl">⚜</span>
       <span class="corner-ornament corner-tr">⚜</span>
       <span class="corner-ornament corner-bl">⚜</span>
       <span class="corner-ornament corner-br">⚜</span>
+      <div class="verse-card-header">
+        <span class="round-label" id="roundLabel">Round 1</span>
+        <span class="guess-tracker" id="guessTracker">
+          <span id="guessCountLabel">Guesses:</span>
+          <span class="guess-dots">
+            <span class="gdot" id="gdot0"></span>
+            <span class="gdot" id="gdot1"></span>
+            <span class="gdot" id="gdot2"></span>
+          </span>
+        </span>
+      </div>
       <div id="verseText">Loading scripture&hellip;</div>
+      <div id="answerReveal"></div>
     </div>
 
-    <div id="answerReveal"></div>
-
-    <!-- Proximity / Closeness Compass -->
-    <div class="proximity-container" id="proximityContainer">
-      <div class="proximity-header">
-        <span>Scripture Closeness</span>
-        <span class="proximity-badge" id="proximityBadge">🎯 Bullseye</span>
+    <!-- Unified Feedback & Proximity Compass Zone -->
+    <div class="feedback-zone" id="feedbackZone">
+      <div class="feedback-bar" id="feedbackBar"></div>
+      <div class="streak-banner" id="streakBanner"></div>
+      <div class="proximity-container" id="proximityContainer">
+        <div class="proximity-header">
+          <span>Scripture Closeness</span>
+          <span class="proximity-badge" id="proximityBadge">🎯 Bullseye</span>
+        </div>
+        <div class="proximity-track">
+          <div class="proximity-fill" id="proximityFill"></div>
+        </div>
+        <div class="proximity-desc" id="proximityDesc"></div>
       </div>
-      <div class="proximity-track">
-        <div class="proximity-fill" id="proximityFill"></div>
-      </div>
-      <div class="proximity-desc" id="proximityDesc"></div>
-    </div>
-
-    <div class="feedback-bar" id="feedbackBar"></div>
-    <div class="streak-banner" id="streakBanner"></div>
-    
-    <div class="countdown-wrapper" id="countdownWrapper">
-      <button class="btn-next" id="nextBtn">Next &#10140;</button>
     </div>
 
     <!-- Smart Breadcrumb + Active Step Picker -->
@@ -1372,11 +1423,15 @@
       <div id="pickerGridArea"></div>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Action Buttons & Next Round Trigger (Same bottom thumb/cursor spot!) -->
     <div class="btn-row" id="btnRowSection">
       <button class="btn btn-primary" id="submitBtn" disabled>Submit Guess</button>
-      <button class="btn btn-clue" id="clueBtn" title="Get a hint (-250 pts)">💡 Ask for Clue</button>
-      <button class="btn btn-secondary" id="skipBtn">Skip This Verse</button>
+      <button class="btn btn-clue" id="clueBtn" title="Get a hint (-250 pts)">💡 Clue (-250)</button>
+      <button class="btn btn-secondary" id="skipBtn">Skip</button>
+    </div>
+
+    <div class="countdown-wrapper" id="countdownWrapper">
+      <button class="btn-next" id="nextBtn">Next &#10140;</button>
     </div>
 
     <!-- Guess History Panel -->
@@ -2471,6 +2526,7 @@ async function maintainQueue() {
 // =====================================================================
 function updateProximityCompass(diff, guessBook, correctBook, guessVol, correctVol) {
   proximityContainer.classList.add('show');
+  if (typeof updateFeedbackZoneMargin === 'function') updateFeedbackZoneMargin();
 
   if (diff === 0) {
     proximityFill.style.width = '100%';
@@ -2620,7 +2676,8 @@ async function loadRound() {
   verseText.textContent = gameMode === 'scholar'
     ? 'Finding a cited scripture from BYU Citation Index\u2026'
     : 'Preparing next scripture\u2026';
-  roundLabel.textContent = `Round ${state.round} \u2014 Find this verse:`;
+  roundLabel.textContent = `Round ${state.round}`;
+  updateGuessPips();
 
   let nextItem;
   if (verseQueue.length > 0) {
@@ -3015,6 +3072,7 @@ function applyStreakBonus(gotIt) {
       scoreDisplay.textContent = state.score;
       streakBanner.textContent = `🔥 ${state.streak}-Round Streak! +${bonus} Bonus!`;
       streakBanner.classList.add('show', 'streak-pulse');
+      updateFeedbackZoneMargin();
 
       // Milestone celebrations on 3, 5, 10
       if (state.streak === 3 || state.streak === 5 || state.streak === 10) {
@@ -3034,6 +3092,7 @@ function applyStreakBonus(gotIt) {
 submitBtn.addEventListener('click', () => {
   if (state.submitted || state.loading) return;
   state.guesses++;
+  updateGuessPips();
   stopSpeedTimer();
 
   const ref = state.currentRef;
@@ -3256,6 +3315,8 @@ function renderAnswerReveal(bookName, chapter, verse, volKey) {
 }
 
 function showNextButton(isGameOver) {
+  const btnRow = document.getElementById('btnRowSection');
+  if (btnRow) btnRow.style.display = 'none';
   countdownWrapper.classList.add('show');
   if (isGameOver) {
     nextBtn.innerHTML = 'See Results &#8635;';
@@ -3274,6 +3335,28 @@ function showNextButton(isGameOver) {
 // =====================================================================
 // HELPERS
 // =====================================================================
+function updateGuessPips() {
+  for (let i = 0; i < 3; i++) {
+    const dot = document.getElementById('gdot' + i);
+    if (dot) dot.classList.toggle('used', i < state.guesses);
+  }
+  const label = document.getElementById('guessCountLabel');
+  if (label) {
+    const left = Math.max(0, 3 - state.guesses);
+    label.textContent = state.submitted ? `Guesses used: ${state.guesses}/3` : `${left} guess${left !== 1 ? 'es' : ''} left`;
+  }
+}
+
+function updateFeedbackZoneMargin() {
+  const fz = document.getElementById('feedbackZone');
+  if (!fz) return;
+  const hasVisible = feedbackBar.classList.contains('right') ||
+    feedbackBar.classList.contains('wrong') ||
+    feedbackBar.classList.contains('partial') ||
+    proximityContainer.classList.contains('show') ||
+    streakBanner.classList.contains('show');
+  fz.classList.toggle('has-content', hasVisible);
+}
 function resetDropdowns() {
   pickerState.vol = '';
   pickerState.book = '';
@@ -3675,6 +3758,7 @@ document.addEventListener('keydown', (e) => {
 function showFeedback(msg, cls) {
   feedbackBar.textContent = msg;
   feedbackBar.className = 'feedback-bar ' + cls;
+  updateFeedbackZoneMargin();
 }
 function clearFeedback() {
   feedbackBar.textContent = '';
@@ -3682,8 +3766,12 @@ function clearFeedback() {
   answerReveal.textContent = '';
   answerReveal.classList.remove('show');
   countdownWrapper.classList.remove('show');
+  const btnRow = document.getElementById('btnRowSection');
+  if (btnRow) btnRow.style.display = '';
   proximityContainer.classList.remove('show');
   streakBanner.classList.remove('show');
+  updateGuessPips();
+  updateFeedbackZoneMargin();
 }
 function focusFirstInput() {
   const firstTile = pickerGridArea?.querySelector('button.tile-btn:not(:disabled)');
